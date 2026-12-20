@@ -1,0 +1,494 @@
+/* ==========================================================================
+   GlassMarket — style.css
+   Sections of this file:
+   1. Variables & base          5. Hero
+   2. Glass effect (core)       6. Sections: about, products, finishes, steps, reviews, contact
+   3. Buttons                   7. Footer
+   4. Header / navigation       8. Glass-breaking scroll effect
+                                9. Responsive + reduced motion
+   ========================================================================== */
+
+/* ---------- 1. VARIABLES & BASE ---------- */
+:root {
+  --white: #ffffff;
+  --ice: #eff6ff;
+  --ice-2: #e0f2fe;
+  --sky: #38bdf8;
+  --blue: #1d4ed8;
+  --ink: #0f172a;          /* headings */
+  --muted: #475569;        /* body text */
+  --line: rgba(59, 130, 246, 0.25);
+  --radius: 18px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  color: var(--muted);
+  background: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Soft coloured blobs fixed behind everything — they give the frosted
+   glass something to blur, which is what makes the effect visible. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.28), transparent 38%),
+    radial-gradient(circle at 88% 30%, rgba(29, 78, 216, 0.16), transparent 40%),
+    radial-gradient(circle at 40% 90%, rgba(56, 189, 248, 0.2), transparent 40%),
+    linear-gradient(180deg, #ffffff, #eff6ff);
+}
+
+h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.container { width: min(1120px, 92%); margin-inline: auto; }
+
+.section { padding: 96px 0; }
+.section--ice { background: linear-gradient(180deg, var(--ice), var(--ice-2)); }
+section[id] { scroll-margin-top: 90px; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.grad-text {
+  background: linear-gradient(120deg, var(--blue), var(--sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lead { font-size: 1.1rem; max-width: 52ch; margin: 18px 0 28px; }
+.section-head { max-width: 640px; margin-bottom: 48px; }
+.section-head .sub { margin-top: 12px; }
+
+/* ---------- 2. GLASS EFFECT (core) ----------
+   A "glass" element = translucent white gradient + backdrop blur
+   + thin blue border + a bright inner top edge (the light reflection).
+   The ::before pseudo-element is a diagonal shine that sweeps across on hover. */
+.glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.38));
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 10px 30px rgba(29, 78, 216, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.6) 46%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease);
+  pointer-events: none;
+}
+.glass:hover::before { transform: translateX(120%); }
+
+/* Cards: hover glow. Uses the separate "translate" property so it never
+   fights with the scroll "assemble" animation, which uses "transform". */
+.card, .finish, .review, .stat, .step-card {
+  transition: translate 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover, .finish:hover, .review:hover, .stat:hover, .step-card:hover {
+  translate: 0 -6px;
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 16px 44px rgba(56, 189, 248, 0.28), inset 0 1px 0 #fff;
+}
+
+/* ---------- 3. BUTTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn--primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), #2563eb);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.32);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(29, 78, 216, 0.42); }
+.btn--ghost {
+  color: var(--blue);
+  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--line);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.btn--ghost:hover { background: #fff; transform: translateY(-2px); }
+.btn--sm { padding: 10px 20px; font-size: 0.88rem; }
+.btn--block { width: 100%; }
+
+/* ---------- 4. HEADER / NAVIGATION ---------- */
+.site-header { position: sticky; top: 12px; z-index: 100; margin-top: 12px; }
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px 10px 22px;
+  border-radius: 999px;
+  overflow: visible;           /* lets the mobile dropdown sit outside the bar */
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+.nav::before { display: none; } /* no hover shine on the navbar */
+.site-header.scrolled .nav { box-shadow: 0 12px 34px rgba(29, 78, 216, 0.16), inset 0 1px 0 #fff; background: rgba(255, 255, 255, 0.82); }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.2rem; color: var(--ink); font-weight: 500; }
+.brand strong { font-weight: 800; color: var(--blue); }
+.brand-mark { width: 30px; height: 30px; }
+
+.nav-links { display: flex; gap: 4px; }
+.nav-link {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-link:hover, .nav-link.active { color: var(--blue); background: rgba(56, 189, 248, 0.16); }
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.burger {
+  display: none;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.burger span { width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- 5. HERO ---------- */
+.hero { padding: 72px 0 90px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.hero-points li::before { content: "✓"; color: var(--sky); font-weight: 800; margin-right: 8px; }
+
+.hero-visual { position: relative; }
+.hero-card { padding: 20px; border-radius: 24px; }
+.hc-top { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+.hc-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25); }
+.hc-tag { margin-left: auto; font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: rgba(29, 78, 216, 0.1); color: var(--blue); }
+
+/* The "pane": thin blue grid lines drawn with two repeating gradients */
+.hc-pane {
+  position: relative;
+  aspect-ratio: 4 / 3.2;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.18) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(255, 255, 255, 0.5));
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  overflow: hidden;
+}
+.hc-streak {
+  position: absolute; top: -20%; bottom: -20%; width: 28%; left: -40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: skewX(-18deg);
+  animation: streak 6s ease-in-out infinite;
+}
+@keyframes streak { 0%, 55% { left: -40%; } 100% { left: 140%; } }
+.dim { position: absolute; font-size: 0.72rem; font-weight: 700; color: var(--blue); background: rgba(255, 255, 255, 0.85); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); }
+.dim-w { left: 50%; bottom: 10px; transform: translateX(-50%); }
+.dim-h { left: 10px; top: 50%; transform: translateY(-50%); }
+.hc-crack { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hc-crack polyline { fill: none; stroke: rgba(29, 78, 216, 0.45); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hc-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hc-specs li { font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.6); color: var(--ink); }
+
+.float-chip {
+  position: absolute; right: -10px; bottom: -18px;
+  padding: 10px 16px; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 700; color: var(--blue);
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+/* ---------- 6. SECTIONS ---------- */
+.grid { display: grid; gap: 22px; }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+.about-copy p { margin-top: 16px; }
+.about-copy h2 { margin-bottom: 4px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.stat { padding: 26px 22px; }
+.stat strong { display: block; font-size: 2.3rem; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 8px; }
+.stat span { font-size: 0.88rem; font-weight: 600; }
+
+/* Product cards */
+.card { padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; }
+.card p { font-size: 0.93rem; flex: 1; }
+.icon { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(56, 189, 248, 0.16); border: 1px solid var(--line); margin-bottom: 6px; }
+.icon svg { width: 30px; height: 30px; fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card-link { font-size: 0.88rem; font-weight: 700; color: var(--blue); margin-top: 6px; }
+.card-link:hover { color: var(--sky); }
+
+/* Finishes: each tile has a coloured backdrop + a "pane" of glass over it */
+.finish { padding: 14px 14px 22px; }
+.finish h3 { margin: 16px 8px 6px; }
+.finish p { margin: 0 8px; font-size: 0.9rem; }
+.finish-visual {
+  position: relative;
+  height: 170px;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 26% 32%, var(--sky) 0 26px, transparent 27px),
+    radial-gradient(circle at 72% 66%, var(--blue) 0 32px, transparent 33px),
+    repeating-linear-gradient(90deg, rgba(29, 78, 216, 0.25) 0 2px, transparent 2px 22px),
+    linear-gradient(135deg, var(--ice-2), #ffffff);
+}
+.pane {
+  position: absolute; inset: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px var(--line), inset 0 1px 0 #fff;
+}
+.pane--clear     { background: rgba(255, 255, 255, 0.12); }
+.pane--frosted   { background: rgba(255, 255, 255, 0.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.pane--tinted    { background: rgba(29, 78, 216, 0.3); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.pane--laminated {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0 6px, rgba(56, 189, 248, 0.15) 6px 12px);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  box-shadow: 0 0 0 1px var(--line), inset 0 0 0 5px rgba(255, 255, 255, 0.35), inset 0 0 0 6px var(--line);
+}
+
+/* How it works: numbered steps joined by a thin blue line */
+.steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.steps::before {                       /* the connecting line */
+  content: "";
+  position: absolute;
+  top: 28px; left: 16.6%; right: 16.6%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sky), var(--blue), var(--sky));
+  transform-origin: left;
+  transform: scaleX(1);
+}
+.step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.step-num {
+  position: relative; z-index: 1;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 1.2rem; color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--sky));
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.8), 0 0 0 7px var(--line), 0 10px 24px rgba(29, 78, 216, 0.3);
+}
+.step-card { padding: 24px 22px; width: 100%; }
+.step-card h3 { margin-bottom: 8px; }
+.step-card p { font-size: 0.92rem; }
+
+/* Reviews */
+.review { padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; }
+.stars { color: var(--sky); letter-spacing: 3px; font-size: 1.05rem; }
+.review blockquote { color: var(--ink); font-weight: 500; font-size: 0.98rem; flex: 1; }
+.review figcaption { display: flex; align-items: center; gap: 12px; }
+.review small { display: block; font-size: 0.78rem; color: var(--muted); }
+.avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.82rem; color: var(--blue); background: rgba(56, 189, 248, 0.2); border: 1px solid var(--line); }
+
+/* Contact form */
+.contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
+.contact-copy p { margin-top: 14px; max-width: 46ch; }
+.contact-list { margin-top: 26px; display: grid; gap: 12px; }
+.contact-list li { display: flex; gap: 14px; font-size: 0.95rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.contact-list strong { min-width: 78px; color: var(--ink); }
+
+.form { padding: 30px 28px; display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.field input, .field textarea {
+  font: inherit; color: var(--ink);
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.75);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus, .field textarea:focus { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22); }
+.field.invalid input, .field.invalid textarea { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
+.error { min-height: 1em; font-size: 0.78rem; color: #dc2626; font-weight: 600; }
+.form-status { min-height: 1.2em; font-size: 0.88rem; font-weight: 700; color: var(--blue); text-align: center; }
+
+/* ---------- 7. FOOTER ---------- */
+.site-footer { position: relative; margin-top: 40px; padding: 56px 0 24px; background: linear-gradient(180deg, var(--ice), var(--ice-2)); }
+.site-footer::before {                 /* blue line along the top edge */
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sky), var(--blue), var(--sky), transparent);
+}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+.footer-note { margin-top: 12px; max-width: 36ch; font-size: 0.9rem; }
+.site-footer h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
+.site-footer nav a, .site-footer p { display: block; font-size: 0.9rem; margin-bottom: 8px; }
+.site-footer nav a:hover { color: var(--blue); }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 20px; font-size: 0.82rem; }
+.footer-bottom a:hover { color: var(--blue); }
+
+/* ---------- 8. GLASS-BREAKING SCROLL EFFECT ----------
+   Three cooperating pieces. They only apply when JS is on (".js" class),
+   so the page never ends up hidden without scripting.
+
+   (a) .crack dividers — SVG cracks between sections. script.js writes two CSS
+       variables on each divider while you scroll:
+         --draw  0→1  the crack line draws itself
+         --split 0→1  the two glass shards slide apart, revealing a bright gap
+   (b) .reveal-section — each section starts clipped to a jagged, shard-like
+       edge and "opens" to a clean rectangle when it enters the viewport.
+       Both polygons have 8 points, which is what lets clip-path animate.
+   (c) .shard — cards start tilted and offset (like loose pieces of glass) and
+       settle into straight, crisp panels. --i (set in JS) staggers them. */
+
+/* (a) crack dividers */
+.crack { position: relative; height: 110px; margin: -1px 0; overflow: hidden; pointer-events: none; --draw: 0; --split: 0; }
+.crack::before {                       /* light shining through the gap */
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 90px; margin-left: -45px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+  opacity: calc(var(--split) * 0.9);
+}
+.crack svg { position: relative; width: 100%; height: 100%; display: block; }
+.crack-shard {
+  fill: rgba(224, 242, 254, 0.75);
+  stroke: rgba(59, 130, 246, 0.25);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.crack-shard--l { transform: translateX(calc(var(--split) * -24px)); }
+.crack-shard--r { transform: translateX(calc(var(--split) * 24px)); }
+.crack-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 600;
+  stroke-dashoffset: calc(600 * (1 - var(--draw)));
+  opacity: 0.75;
+}
+
+/* (b) sections open from a jagged edge */
+.js .reveal-section {
+  clip-path: polygon(0 7%, 25% 0, 50% 6%, 75% 0, 100% 5%, 100% 100%, 50% 100%, 0 100%);
+  opacity: 0;
+  transition: clip-path 1s var(--ease), opacity 0.8s ease;
+}
+.js .reveal-section.is-in {
+  clip-path: polygon(0 0, 25% 0, 50% 0, 75% 0, 100% 0, 100% 100%, 50% 100%, 0 100%);
+  opacity: 1;
+}
+
+/* (c) cards assemble from angled shard positions */
+.js .shard {
+  opacity: 0;
+  transform: translate(var(--tx, 0), var(--ty, 34px)) rotate(var(--rot, -4deg)) skewY(var(--sk, 3deg));
+  transition:
+    opacity 0.8s var(--ease) calc(var(--i, 0) * 110ms),
+    transform 0.9s var(--ease) calc(var(--i, 0) * 110ms),
+    translate 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.js .shard:nth-child(odd)  { --tx: -26px; --rot: -5deg; --sk: 3deg; }
+.js .shard:nth-child(even) { --tx: 26px;  --rot: 4deg;  --sk: -3deg; --ty: 48px; }
+.js .shard.is-in { opacity: 1; transform: none; }
+
+/* Process line draws left → right once the steps appear */
+.js .steps::before { transform: scaleX(0); transition: transform 1.2s var(--ease) 0.2s; }
+.js .steps.is-in::before { transform: scaleX(1); }
+
+/* ---------- 9. RESPONSIVE ---------- */
+@media (max-width: 960px) {
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .grid--3 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .burger { display: flex; }
+  .nav-links {
+    position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+    display: none; flex-direction: column; gap: 2px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(29, 78, 216, 0.16);
+  }
+  .nav-links.open { display: flex; }
+  .nav-link { padding: 12px 16px; border-radius: 12px; }
+}
+
+@media (max-width: 640px) {
+  .section { padding: 64px 0; }
+  .hero { padding: 48px 0 60px; }
+  .grid--4 { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 30px; }
+  .steps::before { top: 28px; bottom: 60px; left: 28px; right: auto; width: 1px; height: auto; transform-origin: top; background: linear-gradient(180deg, var(--sky), var(--blue)); }
+  .js .steps::before { transform: scaleY(0); }
+  .js .steps.is-in::before { transform: scaleY(1); }
+  .step { flex-direction: row; align-items: flex-start; text-align: left; }
+  .step-num { flex-shrink: 0; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .float-chip { right: 8px; }
+  .form { padding: 24px 20px; }
+  .crack { height: 70px; }
+  .brand { font-size: 1.05rem; }
+  .nav { padding-left: 16px; }
+}
+
+/* Respect users who prefer less motion: no animation, everything just appears. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal-section, .js .shard { opacity: 1; transform: none; clip-path: none; }
+  .js .steps::before { transform: none; }
+}

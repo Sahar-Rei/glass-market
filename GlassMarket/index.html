@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassMarket — Custom Architectural Glass, Mirrors &amp; Shower Doors</title>
+  <meta name="description" content="GlassMarket: tempered glass, mirrors, shower enclosures and office partitions — measured, cut, tempered and installed." />
+
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!--
+    Tiny inline script: adds a "js" class to <html> BEFORE the page paints.
+    The CSS only hides elements for the scroll animation when this class exists,
+    so if JavaScript is ever blocked the page still shows all its content.
+  -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==========================================================
+       HOW THE HTML IS ORGANISED
+       - <header>  : sticky glass navbar
+       - <main>    : 7 sections (hero → contact). Each <section> has an id
+                     that the nav links scroll to.
+       - <div class="crack"> : the SVG "broken glass" dividers placed between
+                     sections. script.js animates them while you scroll.
+       - Elements with class "shard" are cards that "assemble" into place.
+       - <footer>  : the 8th block, closing the page.
+       ========================================================== -->
+
+  <!-- 1. HEADER & NAVIGATION -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <nav class="nav glass" aria-label="Main navigation">
+        <a href="#home" class="brand" aria-label="GlassMarket home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 4h22v24H5z" fill="rgba(56,189,248,.18)" stroke="#1D4ED8" stroke-width="1.6" />
+            <path d="M5 28 27 4" stroke="#38BDF8" stroke-width="1.6" />
+            <path d="M16 4v24" stroke="#1D4ED8" stroke-width="1" opacity=".5" />
+          </svg>
+          <span>Glass<strong>Market</strong></span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#products" class="nav-link">Products</a></li>
+          <li><a href="#showcase" class="nav-link">Finishes</a></li>
+          <li><a href="#process" class="nav-link">Process</a></li>
+          <li><a href="#reviews" class="nav-link">Reviews</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn--primary btn--sm">Get a Quote</a>
+          <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. HERO -->
+    <section class="hero reveal-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Architectural glass &amp; mirrors</p>
+          <h1>Clear thinking, <span class="grad-text">crystal-clear glass.</span></h1>
+          <p class="lead">
+            Custom glass solutions for homes and offices — tempered panels, mirrors, shower
+            enclosures and partitions. Measured to the millimetre, cut and tempered in-house,
+            installed by our own crew.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn--primary">Get a Free Quote</a>
+            <a href="#products" class="btn btn--ghost">Browse Glass</a>
+          </div>
+          <ul class="hero-points">
+            <li>Safety-certified tempering</li>
+            <li>Free on-site measuring</li>
+            <li>Fast installation</li>
+          </ul>
+        </div>
+
+        <!-- Frosted glass preview card with thin blue grid lines -->
+        <div class="hero-visual">
+          <div class="hero-card glass">
+            <div class="hc-top">
+              <span class="hc-dot"></span> Custom panel preview
+              <span class="hc-tag">Made to order</span>
+            </div>
+
+            <div class="hc-pane" aria-hidden="true">
+              <span class="hc-streak"></span>
+              <span class="dim dim-w">1200 mm</span>
+              <span class="dim dim-h">2100 mm</span>
+              <svg class="hc-crack" viewBox="0 0 200 150" preserveAspectRatio="none">
+                <polyline points="150,0 140,28 158,48 142,76 156,104 148,150" />
+                <polyline points="158,48 190,56" />
+                <polyline points="142,76 110,86" />
+              </svg>
+            </div>
+
+            <ul class="hc-specs">
+              <li>10 mm tempered</li>
+              <li>Polished edges</li>
+              <li>Low-iron clarity</li>
+            </ul>
+          </div>
+          <div class="float-chip glass">✓ Safety certified</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glass-breaking divider (decorative). Repeated between sections. -->
+    <div class="crack" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <polygon class="crack-shard crack-shard--l" points="0,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 0,120" />
+        <polygon class="crack-shard crack-shard--r" points="1200,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 1200,120" />
+        <polyline class="crack-line" points="600,0 585,22 612,40 580,62 606,84 592,104 600,120" />
+        <polyline class="crack-line" points="612,40 700,54 770,48" />
+        <polyline class="crack-line" points="580,62 480,72 410,66" />
+        <polyline class="crack-line" points="606,84 690,98 740,92" />
+      </svg>
+    </div>
+
+    <!-- 3. ABOUT US -->
+    <section class="section section--ice reveal-section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">About us</p>
+          <h2>Glass is all we do — and we do it carefully.</h2>
+          <p>
+            GlassMarket started as a small cutting workshop and grew into a full glass shop. We
+            work with premium float glass, tempered to safety standards, with every edge
+            polished and every panel inspected before it leaves the workshop.
+          </p>
+          <p>
+            From a single bathroom mirror to a whole floor of office partitions, you get one
+            team for measuring, production and installation — and a clear price up front.
+          </p>
+        </div>
+
+        <!-- Stats: numbers count up when this block scrolls into view -->
+        <div class="stats" data-stagger>
+          <div class="stat glass shard">
+            <strong data-count="15" data-suffix="+">0</strong>
+            <span>Years in business</span>
+          </div>
+          <div class="stat glass shard">
+            <strong data-count="4800" data-suffix="+">0</strong>
+            <span>Completed installations</span>
+          </div>
+          <div class="stat glass shard">
+            <strong data-count="100" data-suffix="%">0</strong>
+            <span>Safety-tempered panels</span>
+          </div>
+          <div class="stat glass shard">
+            <strong data-count="48" data-suffix="h">0</strong>
+            <span>Typical quote turnaround</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="crack" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <polygon class="crack-shard crack-shard--l" points="0,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 0,120" />
+        <polygon class="crack-shard crack-shard--r" points="1200,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 1200,120" />
+        <polyline class="crack-line" points="600,0 585,22 612,40 580,62 606,84 592,104 600,120" />
+        <polyline class="crack-line" points="612,40 700,54 770,48" />
+        <polyline class="crack-line" points="580,62 480,72 410,66" />
+        <polyline class="crack-line" points="606,84 690,98 740,92" />
+      </svg>
+    </div>
+
+    <!-- 4. PRODUCT CATEGORIES -->
+    <section class="section reveal-section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What we make</p>
+          <h2>Glass for every space</h2>
+          <p class="sub">Four core product lines, all cut to your exact measurements.</p>
+        </div>
+
+        <div class="grid grid--4" data-stagger>
+          <article class="card glass shard">
+            <div class="icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20v22H6z" /><path d="M6 27 26 5" /><path d="M16 5v8" /></svg>
+            </div>
+            <h3>Tempered Glass</h3>
+            <p>Heat-strengthened panels up to five times tougher than standard glass. Ideal for balustrades, tabletops and facades.</p>
+            <a href="#contact" class="card-link">Request a quote →</a>
+          </article>
+
+          <article class="card glass shard">
+            <div class="icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="14" rx="8" ry="10" /><path d="M10 12c1-3 3-5 6-6" /><path d="M16 24v4M11 28h10" /></svg>
+            </div>
+            <h3>Mirrors</h3>
+            <p>Wall, bathroom and full-length mirrors in any shape — plain, bevelled or backlit — with safety backing.</p>
+            <a href="#contact" class="card-link">Request a quote →</a>
+          </article>
+
+          <article class="card glass shard">
+            <div class="icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h14v24H5z" /><path d="M19 8h8v20h-8" /><path d="M14 16h2" /><path d="M23 4v1M26 6v1M21 6v1" /></svg>
+            </div>
+            <h3>Shower Enclosures</h3>
+            <p>Frameless and semi-frameless doors, sliding or hinged, with watertight seals and easy-clean coating.</p>
+            <a href="#contact" class="card-link">Request a quote →</a>
+          </article>
+
+          <article class="card glass shard">
+            <div class="icon">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6h8v20H3zM12 6h8v20h-8zM21 6h8v20h-8z" /><path d="M3 28h26" /></svg>
+            </div>
+            <h3>Office Partitions</h3>
+            <p>Bright, quiet and modern. Single or double-glazed partitions with doors, film and acoustic options.</p>
+            <a href="#contact" class="card-link">Request a quote →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="crack" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <polygon class="crack-shard crack-shard--l" points="0,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 0,120" />
+        <polygon class="crack-shard crack-shard--r" points="1200,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 1200,120" />
+        <polyline class="crack-line" points="600,0 585,22 612,40 580,62 606,84 592,104 600,120" />
+        <polyline class="crack-line" points="612,40 700,54 770,48" />
+        <polyline class="crack-line" points="580,62 480,72 410,66" />
+        <polyline class="crack-line" points="606,84 690,98 740,92" />
+      </svg>
+    </div>
+
+    <!-- 5. FEATURED SHOWCASE -->
+    <section class="section section--ice reveal-section" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Featured finishes</p>
+          <h2>Pick the look of your glass</h2>
+          <p class="sub">Popular finishes, shown over a coloured backdrop so you can see how each one treats light.</p>
+        </div>
+
+        <div class="grid grid--4" data-stagger>
+          <article class="finish glass shard">
+            <div class="finish-visual"><span class="pane pane--clear"></span></div>
+            <h3>Clear</h3>
+            <p>Maximum transparency. Low-iron option removes the green edge tint.</p>
+          </article>
+          <article class="finish glass shard">
+            <div class="finish-visual"><span class="pane pane--frosted"></span></div>
+            <h3>Frosted</h3>
+            <p>Soft, diffused privacy that still lets daylight flow through.</p>
+          </article>
+          <article class="finish glass shard">
+            <div class="finish-visual"><span class="pane pane--tinted"></span></div>
+            <h3>Tinted Blue</h3>
+            <p>A cool blue tone that reduces glare and adds a calm accent.</p>
+          </article>
+          <article class="finish glass shard">
+            <div class="finish-visual"><span class="pane pane--laminated"></span></div>
+            <h3>Laminated</h3>
+            <p>Two layers bonded with an interlayer — holds together if it ever cracks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="crack" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <polygon class="crack-shard crack-shard--l" points="0,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 0,120" />
+        <polygon class="crack-shard crack-shard--r" points="1200,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 1200,120" />
+        <polyline class="crack-line" points="600,0 585,22 612,40 580,62 606,84 592,104 600,120" />
+        <polyline class="crack-line" points="612,40 700,54 770,48" />
+        <polyline class="crack-line" points="580,62 480,72 410,66" />
+        <polyline class="crack-line" points="606,84 690,98 740,92" />
+      </svg>
+    </div>
+
+    <!-- 6. HOW IT WORKS -->
+    <section class="section reveal-section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From measurement to installation</h2>
+          <p class="sub">Three simple steps. We handle all of them.</p>
+        </div>
+
+        <!-- The thin blue connector line is drawn with CSS (.steps::before) -->
+        <div class="steps" data-stagger>
+          <div class="step shard">
+            <div class="step-num">1</div>
+            <div class="step-card glass">
+              <h3>Measure</h3>
+              <p>We visit, measure the opening to the millimetre and help you choose glass, finish and hardware.</p>
+            </div>
+          </div>
+          <div class="step shard">
+            <div class="step-num">2</div>
+            <div class="step-card glass">
+              <h3>Cut &amp; Temper</h3>
+              <p>Your panels are cut, polished and tempered in our workshop, then inspected one by one.</p>
+            </div>
+          </div>
+          <div class="step shard">
+            <div class="step-num">3</div>
+            <div class="step-card glass">
+              <h3>Install</h3>
+              <p>Our crew fits everything, seals it and cleans up — you just enjoy the light.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="crack" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <polygon class="crack-shard crack-shard--l" points="0,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 0,120" />
+        <polygon class="crack-shard crack-shard--r" points="1200,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 1200,120" />
+        <polyline class="crack-line" points="600,0 585,22 612,40 580,62 606,84 592,104 600,120" />
+        <polyline class="crack-line" points="612,40 700,54 770,48" />
+        <polyline class="crack-line" points="580,62 480,72 410,66" />
+        <polyline class="crack-line" points="606,84 690,98 740,92" />
+      </svg>
+    </div>
+
+    <!-- 7. CUSTOMER REVIEWS -->
+    <section class="section section--ice reveal-section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Customer reviews</p>
+          <h2>Clients who see the difference</h2>
+        </div>
+
+        <div class="grid grid--3" data-stagger>
+          <figure class="review glass shard">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“The frameless shower door looks fantastic. They measured on Monday and it was installed by Friday.”</blockquote>
+            <figcaption><span class="avatar">AM</span><div><strong>Anna M.</strong><small>Homeowner</small></div></figcaption>
+          </figure>
+          <figure class="review glass shard">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Glass partitions made our office feel twice as big. Neat, quiet crew and no surprises on the invoice.”</blockquote>
+            <figcaption><span class="avatar">DK</span><div><strong>Daniel K.</strong><small>Studio manager</small></div></figcaption>
+          </figure>
+          <figure class="review glass shard">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Custom mirror for an odd-shaped hallway — perfect fit and beautifully polished edges. Highly recommend.”</blockquote>
+            <figcaption><span class="avatar">SR</span><div><strong>Sofia R.</strong><small>Interior designer</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="crack" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <polygon class="crack-shard crack-shard--l" points="0,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 0,120" />
+        <polygon class="crack-shard crack-shard--r" points="1200,0 600,0 585,22 612,40 580,62 606,84 592,104 600,120 1200,120" />
+        <polyline class="crack-line" points="600,0 585,22 612,40 580,62 606,84 592,104 600,120" />
+        <polyline class="crack-line" points="612,40 700,54 770,48" />
+        <polyline class="crack-line" points="580,62 480,72 410,66" />
+        <polyline class="crack-line" points="606,84 690,98 740,92" />
+      </svg>
+    </div>
+
+    <!-- 8. CONTACT -->
+    <section class="section reveal-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2>Tell us what you need</h2>
+          <p>Send a few details and we’ll reply with a free, no-obligation quote — usually within two working days.</p>
+          <ul class="contact-list">
+            <li><strong>Showroom</strong> 12 Crystal Avenue, Glasston</li>
+            <li><strong>Phone</strong> +1 (555) 014-2200</li>
+            <li><strong>Email</strong> hello@glassmarket.example</li>
+            <li><strong>Hours</strong> Mon–Sat, 9:00–18:00</li>
+          </ul>
+        </div>
+
+        <!-- Simple form; validation lives in script.js (novalidate = we show our own messages) -->
+        <form class="form glass shard" id="quote-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" />
+            <small class="error" data-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="contact-info">Phone or email</label>
+            <input type="text" id="contact-info" name="contact" placeholder="+1 555 000 0000 or you@example.com" autocomplete="email" />
+            <small class="error" data-for="contact-info"></small>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="What glass do you need? Add sizes if you have them."></textarea>
+            <small class="error" data-for="message"></small>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Send Request</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (blue-lined) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="brand"><span>Glass<strong>Market</strong></span></a>
+        <p class="footer-note">Architectural glass, mirrors, shower doors and custom panels — measured, made and installed.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h4>Explore</h4>
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#showcase">Finishes</a>
+        <a href="#process">Process</a>
+      </nav>
+      <div>
+        <h4>Visit</h4>
+        <p>12 Crystal Avenue, Glasston</p>
+        <p>+1 (555) 014-2200</p>
+        <p>hello@glassmarket.example</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> GlassMarket. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
